@@ -1,0 +1,20 @@
+# Node modules (IMPORTANT)
+node_modules/
+
+# Env files
+.env
+
+# Logs
+npm-debug.log*
+
+# Build folders
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db__pycache__/
+*.pyc
+
+spring-backend/target/
+docs/rendered/

@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: telemed
+  datasource:
+    url: jdbc:postgresql://localhost:5432/telemed
+    username: telemed
+    password: telemed
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+# JWT: HS256 HMAC secret must be at least 32 characters
+jwt:
+  secret: mediconnect-jwt-secret-key-2026-change-me
+  expiration-ms: 900000
+
+logging:
+  level:
+    com.mediconnect.telemed: INFO

@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: spring-backend
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Run tests
+        run: mvn test
+
+      - name: JaCoCo report
+        run: mvn jacoco:report
+
+      - name: Check PaymentService coverage > 80%
+        run: mvn -q jacoco:check
+
+      - name: Build package
+        run: mvn clean package -DskipTests
+
+      - name: Build Docker image
+        run: docker build -t mediconnect/telemed:ci .
+
+      - name: Notify on failure
+        if: failure()
+        run: echo "CI failed. Tests, coverage, build, or Docker step did not succeed."
